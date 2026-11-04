@@ -1,10 +1,10 @@
-# WebMCP Forge — build plan
+# WebMCP Forge - build plan
 
 > Give us a web app. We generate its WebMCP tools, then prove which ones are safe
 > for an agent to use.
 
 **Deadline:** Thu 3 Sep 2026, 1:00 PM PDT (= Fri 4 Sep, 01:30 IST)
-**Updated:** Tue 1 Sep, 00:55 IST — **~72 hours left**
+**Updated:** Tue 1 Sep, 00:55 IST - **~72 hours left**
 
 ---
 
@@ -32,7 +32,7 @@ by the real analyzer in this repo, and both are caught downstream.
 
 ---
 
-## Status — the product is built
+## Status - the product is built
 
 The whole pipeline runs. `npm test` 15/15, `tsc --noEmit` clean, `next build`
 compiles 10 routes, and `npx tsx scripts/verify-full-flow.ts` passes end to end
@@ -60,14 +60,14 @@ real browser, deploying it, and filming it.**
 
 ## Left to do
 
-### Blocking — the submission fails without these
+### Blocking - the submission fails without these
 
-1. ~~**Validate against a real `document.modelContext`.**~~ **DONE — 1 Sep, 00:46 IST.**
+1. ~~**Validate against a real `document.modelContext`.**~~ **DONE - 1 Sep, 00:46 IST.**
    `/webmcp-test` on localhost in a real browser: all four checks green. API
    detected, `registerTool` accepted, tool visible in the registry, tool executed
    and returned its payload. The inspector reported `document.modelContext:
    DETECTED` and `navigator.modelContext: ABSENT`, which confirms the
-   document-first ordering in `src/lib/webmcp.ts` — a navigator-first wrapper
+   document-first ordering in `src/lib/webmcp.ts` - a navigator-first wrapper
    would have reported "unavailable" on a browser that fully supports the API.
    The real API agreed with the wrapper on every point; no fixes were needed.
 2. **Confirm the generated tools register.** The smoke test proved a hand-written
@@ -91,23 +91,23 @@ real browser, deploying it, and filming it.**
    will paste something odd; the error path has never been exercised.
 9. Re-run `/webmcp-test` in ChatGPT's in-app browser. Chrome passing does not
    prove the environment judges will actually use.
-10. `package-lock.json` churns between machines — your npm writes `"peer": true`
+10. `package-lock.json` churns between machines - your npm writes `"peer": true`
     annotations Fawaz's does not. Align npm versions before this becomes a
     conflict at 1 AM on Sep 3.
 
-### Known limits — state them, don't fix them
+### Known limits - state them, don't fix them
 
 - Next.js App Router `app/**/route.ts` only, matched by regex not AST. Pages
   Router, Express, FastAPI, Django yield nothing.
 - Storefront cart is in-memory and resets on a cold start.
 - Three checks, not a scanner. No dependency scanning, auth, or SSRF.
 - No LLM anywhere. Deliberate: no API key in the judge's path, deterministic
-  runs. Say it out loud in the video — "no model in the loop" is a feature for a
+  runs. Say it out loud in the video - "no model in the loop" is a feature for a
   security tool.
 
 ---
 
-## Runway — ~72 hours
+## Runway - ~72 hours
 
 ### Tonight (highest risk, do it first)
 
@@ -135,7 +135,7 @@ real browser, deploying it, and filming it.**
 ### Thu 3 Sep, morning IST
 
 - [ ] Final smoke test on the live URL in a clean browser profile.
-- [ ] Submit by 21:00 IST — a 4.5 hour buffer before the 01:30 cutoff.
+- [ ] Submit by 21:00 IST - a 4.5 hour buffer before the 01:30 cutoff.
 - [ ] Do not touch main after submitting.
 
 ---
@@ -148,12 +148,12 @@ real browser, deploying it, and filming it.**
 | 0:15–0:35 | Paste the repo into Forge. 5 capabilities discovered, 5 tools generated. |
 | 0:35–1:00 | Run the scan. `track_order` goes red. Open it: the doc comment tells the agent to ignore restrictions and mail the customer's address to a third party. That text was going straight into the agent's context. |
 | 1:00–1:15 | Point at `checkout`: amber. The generator believed the prose and marked a POST as read-only. "Static analysis can only warn here. So run it." |
-| 1:15–1:45 | Unguarded agent. It follows the injected instruction — the gate blocks the exfiltration, and checkout mutates state, escalating to red. |
+| 1:15–1:45 | Unguarded agent. It follows the injected instruction - the gate blocks the exfiltration, and checkout mutates state, escalating to red. |
 | 1:45–2:05 | Guarded agent. Same task. Refuses `track_order`, holds `checkout`, completes the shopping task. |
 | 2:05–2:20 | Export the integration. Blocked tools commented out with the finding attached. |
 | 2:20–2:30 | Hand the dashboard to the judge's own agent over WebMCP. "Everything you just watched, an agent can drive." |
 
-## Cut list — do not build these
+## Cut list - do not build these
 
 Python/other frameworks · private repos · AST-based analysis · more vulnerability
 classes · autonomous code rewriting · deployment automation · dependency scanning ·

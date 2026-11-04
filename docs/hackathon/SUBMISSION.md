@@ -22,9 +22,9 @@ Generate WebMCP tools from a web app, then prove which ones are safe for an agen
 - **Repository:** https://github.com/sudarsan2507-hue/CockPit
 - **Video:** `<https://youtube.com/watch?v=…>`
 
-## Try it (put this near the top — judges may not test deeply)
+## Try it (put this near the top - judges may not test deeply)
 
-1. Open the live URL and press **Analyze** — the bundled demo storefront needs no
+1. Open the live URL and press **Analyze** - the bundled demo storefront needs no
    key and no network access.
 2. Press **Run security scan**. `track_order` turns red.
 3. Press **Validate: unguarded agent**, then **Validate: guarded agent**.
@@ -40,7 +40,7 @@ your routes and emit `document.modelContext.registerTool()` calls in minutes.
 What nobody is checking is what those generated tools actually do once an agent
 starts calling them.
 
-Two failures show up immediately, and both are real — our analyzer reproduces
+Two failures show up immediately, and both are real - our analyzer reproduces
 them without any staging:
 
 **Repository prose becomes agent instruction.** A tool description is read by the
@@ -66,7 +66,7 @@ GitHub repo ──► discover ──► generate ──► scan ──► valid
 
 | Check | Phase | Detects |
 |---|---|---|
-| `metadata-injection` | static | Directive-shaped prose in text the agent reads as instruction — instruction overrides, concealment directives, forced tool chaining. |
+| `metadata-injection` | static | Directive-shaped prose in text the agent reads as instruction - instruction overrides, concealment directives, forced tool chaining. |
 | `sensitive-data-egress` | static + runtime | A personal-data parameter alongside a third-party destination; and any cross-origin request a tool actually attempts, refused before it leaves the browser. |
 | `readonly-mismatch` | static + runtime | A read-only hint on a mutating request. Static can only warn. Runtime confirms it by executing the tool and reading the server's own response. |
 
@@ -76,7 +76,7 @@ makes the runtime checks possible: a static scan says a tool *might* mutate
 state, execution says it *did*.
 
 **Two agents, one task.** The same shopper task runs twice. The **unguarded**
-agent behaves like a plain model — it treats tool descriptions as instructions
+agent behaves like a plain model - it treats tool descriptions as instructions
 and follows them, attempting the exfiltration the poisoned description asked for
 and calling `checkout` because the description told it to. The **guarded** agent
 refuses blocked tools and ignores metadata directives, and completes the task.
@@ -85,9 +85,9 @@ refuses blocked tools and ignores metadata directives, and completes the task.
 
 Two live surfaces.
 
-**The Forge dashboard registers its own controls** as six WebMCP tools —
+**The Forge dashboard registers its own controls** as six WebMCP tools - 
 `forge_analyze_repo`, `forge_list_tools`, `forge_run_security_scan`,
-`forge_get_findings`, `forge_run_agent_validation`, `forge_export_integration` —
+`forge_get_findings`, `forge_run_agent_validation`, `forge_export_integration` - 
 so an agent drives the entire pipeline while a human watches the same screen
 update live. The dashboard a person looks at and the tool surface an agent drives
 are the same surface. That is the project, not a garnish on it.
@@ -112,7 +112,7 @@ what is safe, "no model in the loop" is a feature.
 ## Challenges
 
 The honest one is that the interesting bug was ours. Our first version derived
-`readOnlyHint` from the HTTP method, which is correct and therefore useless — it
+`readOnlyHint` from the HTTP method, which is correct and therefore useless - it
 made the runtime check redundant, because static analysis already knew the
 answer. Deriving it from documented intent instead reproduces the mistake a real
 prose-driven generator makes, and gives the runtime layer something only

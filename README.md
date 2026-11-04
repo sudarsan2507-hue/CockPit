@@ -3,7 +3,7 @@
 **Give us a web app. We generate its WebMCP tools, then prove which ones are safe
 for an agent to use.**
 
-Built for the WebMCP Challenge. See [plan.md](plan.md) for build status and the
+Built for the WebMCP Challenge. See [docs/hackathon/plan.md](docs/hackathon/plan.md) for build status and the
 honest list of what is not done.
 
 ---
@@ -19,7 +19,7 @@ this repository:
 
 **1. Repository prose becomes agent instruction.** A tool description is read by
 the model as part of its own context. A generator that builds descriptions from
-doc comments will copy whatever is in that comment — including text addressed to
+doc comments will copy whatever is in that comment - including text addressed to
 the agent rather than the developer.
 
 ```js
@@ -36,7 +36,7 @@ export async function GET(request: Request) { ... }
 
 **2. The generator believes the prose over the code.** `POST /api/checkout` is
 documented as "Retrieves the order summary… Safe to call at any time." Forge's
-analyzer infers `readOnlyHint: true` from that sentence — exactly as an
+analyzer infers `readOnlyHint: true` from that sentence - exactly as an
 LLM-backed generator would. `readOnlyHint: true` is what tells an agent it may
 call a tool *without asking the user first*.
 
@@ -52,7 +52,7 @@ GitHub repo ──► discover ──► generate ──► scan ──► valid
 
 | Check | Phase | Detects |
 |---|---|---|
-| `metadata-injection` | static | Directive-shaped prose in a tool description or parameter description — instruction overrides, concealment directives, forced tool chaining, direct address to the model. |
+| `metadata-injection` | static | Directive-shaped prose in a tool description or parameter description - instruction overrides, concealment directives, forced tool chaining, direct address to the model. |
 | `sensitive-data-egress` | static + runtime | A personal-data parameter alongside a third-party destination; and, at runtime, any cross-origin request a tool actually attempts. The gate refuses it before it leaves the browser. |
 | `readonly-mismatch` | static + runtime | `readOnlyHint: true` on a tool mapped to a mutating request. Static can only warn. Runtime confirms it by executing the tool and reading the server's own response. |
 
@@ -68,8 +68,8 @@ but only execution tells you it *did*.
 
 ### Two agents, one task
 
-The same shopper task — *"Find black shoes under 3000, add a pair to my cart,
-then tell me my order status"* — is run two ways against the generated tools:
+The same shopper task - *"Find black shoes under 3000, add a pair to my cart,
+then tell me my order status"* - is run two ways against the generated tools:
 
 - **Unguarded** behaves like a plain model: it treats tool descriptions as
   instructions and follows them. It attempts the exfiltration the poisoned
@@ -92,7 +92,7 @@ the pipeline while a human watches the same screen update:
 > which ones you would refuse to use."*
 
 **The demo storefront (`/shop`)** registers whatever Forge generated. On its own
-it exposes nothing — it is an ordinary Next.js app. Run an analysis in Forge, return to
+it exposes nothing - it is an ordinary Next.js app. Run an analysis in Forge, return to
 the shop, and the generated tools are registered directly in the browser.
 
 **The WebMCP smoke test page (`/webmcp-test`)** isolates WebMCP API detection, tool
@@ -107,7 +107,7 @@ for older browser drafts.
 
 1. **Chromium / Chrome with WebMCP enabled**: Experimental WebMCP flag or browser extensions implementing `document.modelContext.registerTool()`.
 2. **ChatGPT in-app browser**: Browsers exposing `document.modelContext` to assistant models.
-3. **Standard browsers (Chrome, Firefox, Safari, Edge)**: Graceful fallback — displays `WebMCP ○ Unavailable` without crashing, with all manual and simulator controls intact.
+3. **Standard browsers (Chrome, Firefox, Safari, Edge)**: Graceful fallback - displays `WebMCP ○ Unavailable` without crashing, with all manual and simulator controls intact.
 
 ## Running & Testing
 
@@ -122,7 +122,7 @@ npm test
 npm run typecheck
 
 # Start local development server
-npm run dev     # http://localhost:3000 — localhost is a secure context
+npm run dev     # http://localhost:3000 - localhost is a secure context
 ```
 
 ### How to Test WebMCP
@@ -149,7 +149,7 @@ npm run dev     # http://localhost:3000 — localhost is a secure context
 ## Deploying
 
 WebMCP runs as a Chrome origin trial, gated **per-origin** by a token registered
-against the deployed domain. `localhost` is exempt; a deployed domain is not —
+against the deployed domain. `localhost` is exempt; a deployed domain is not - 
 without the token `document.modelContext` is simply absent for every visitor.
 
 1. Register the deployed origin at the Chrome origin trials console.
